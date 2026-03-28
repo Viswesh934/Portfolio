@@ -5,15 +5,14 @@ import AnimatedText from "@/components/AnimatedText";
 
 const experiences = [
   {
-    company: "Deed Bee Social Ventures Pvt. Ltd.",
+    company: "Wysbryx Technologies (Formerly known as Deed Bee social Ventures)",
     role: "Product Engineer",
-    duration: "Feb 2025 – Present",
+    duration: "Apr 2025 – Present",
     stack: "MERN Stack, PostgreSQL, TRPC, Nitro Nuxt, AWS",
     points: [
-      "Built a promotion engine and compliance tools integrated with SAP.",
-      "Developed scalable systems using connection pooling, queueing with pg.Pool.",
-      "Implemented frontend optimizations: lazy loading, debouncing, structured error handling.",
-      "Collaborated cross-functionally with Product, QA, and DevOps teams."
+      "Built scalable HrMS and ERP solutions for clients across industries. Led backend development using Node.js, Express, and PostgreSQL.",
+      "Implemented RESTful APIs and integrated third-party services to enhance functionality.",
+      "Collaborated with cross-functional teams to deliver high-quality software on time."
     ],
   },
   {
