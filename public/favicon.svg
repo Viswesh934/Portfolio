@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Solid offset shadow -->
+  <rect x="8" y="8" width="48" height="48" fill="#141210" rx="4"/>
+  <!-- Main brutal container -->
+  <rect x="4" y="4" width="48" height="48" fill="#E85D26" stroke="#FBF7EF" stroke-width="3" rx="4"/>
+  <!-- Initials -->
+  <text x="28" y="38" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="24" fill="#FBF7EF" text-anchor="middle">SV</text>
+</svg>

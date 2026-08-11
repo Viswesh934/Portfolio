@@ -1,318 +1,180 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowRight, Code, Database, FileCode, Server, Terminal, GitBranch, Globe, Tv,Handshake,Container } from "lucide-react";
-import AnimatedText from "./AnimatedText";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import SkillCard from "./SkillCard";
-import ParticleBackground from "./ParticleBackground";
-import FloatingElements from "./FloatingElements";
-
-const phrases = [
-  "Full Stack Developer",
-  "AI Enthusiast",
-  "Your Next Project Partner",
-  "YouTube Content Creator",
-  "Freelancer",
-];
+import {
+  PERSONAL,
+  HERO_STATS,
+  SKILLS,
+} from "@/config/portfolio.config";
 
 const HeroSection = () => {
-  const [index, setIndex] = useState(0);
+  const [phraseIndex, setPhraseIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % phrases.length);
-    }, 3000);
+      setPhraseIndex((i) => (i + 1) % PERSONAL.taglines.length);
+    }, 2800);
     return () => clearInterval(interval);
   }, []);
 
+  // Create doubled skill list for seamless marquee
+  const allSkills = [...SKILLS, ...SKILLS];
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-      {/* Particle Background */}
-      <ParticleBackground />
-      
-      {/* Floating Elements */}
-      <FloatingElements />
+    <section className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden py-20">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-12 xl:gap-20 items-center">
 
-      {/* Enhanced Background animated elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div 
-          className="absolute -top-20 -right-20 w-72 h-72 bg-teal-500/20 rounded-full filter blur-3xl opacity-30"
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-        />
-        <motion.div 
-          className="absolute top-1/3 -left-20 w-72 h-72 bg-amber-500/20 rounded-full filter blur-3xl opacity-30"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            rotate: [360, 180, 0],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "linear",
-            delay: 2
-          }}
-        />
-        <motion.div 
-          className="absolute -bottom-20 left-1/2 transform -translate-x-1/2 w-72 h-72 bg-rose-500/20 rounded-full filter blur-3xl opacity-30"
-          animate={{
-            scale: [1, 1.3, 1],
-            rotate: [0, -180, -360],
-          }}
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: "linear",
-            delay: 4
-          }}
-        />
-      </div>
-      
-      <div className="container mx-auto px-4 z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          {/* ── Left: Text Content ── */}
           <div>
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-4"
-            >
-              <motion.span 
-                className="inline-block py-1 px-3 rounded-full text-xs font-medium bg-teal-500/10 text-teal-400 mb-4"
-                animate={{
-                  boxShadow: [
-                    "0 0 0 0 rgba(20, 184, 166, 0.7)",
-                    "0 0 0 10px rgba(20, 184, 166, 0)",
-                  ],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                }}
-              >
-                Nice to meet you!
-              </motion.span>
-            </motion.div>
-            
-            <motion.h1 
-              className="text-5xl md:text-6xl font-bold mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <span className="block">Hi, I'm </span>
-              <motion.span 
-                className="bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-amber-400"
-                animate={{
-                  backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                style={{
-                  backgroundSize: "200% 200%"
-                }}
-              >
-                Sigireddy Viswesh
-              </motion.span>
-            </motion.h1>
-            
-            <motion.div 
-              className="h-12 mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <AnimatedText 
-                text={phrases[index]} 
-                className="text-2xl md:text-3xl font-medium text-muted-foreground"
-              />
-            </motion.div>
-            
-            <motion.p 
-              className="text-lg text-muted-foreground mb-8 max-w-lg"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-            Full-stack developer specializing in scalable web apps and AI-powered tools. Proficient in TypeScript, React, Node.js, and PostgreSQL with a passion for clean, efficient code.
 
-            </motion.p>
-            
-            <motion.div 
-              className="flex flex-wrap gap-4"
+            {/* Name */}
+            <motion.h1
+              className="font-display text-5xl md:text-6xl xl:text-7xl font-black leading-[1.05] mb-4 text-foreground"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <motion.div
-                whileHover={{ 
-                  scale: 1.05, 
-                  backgroundColor: "#7E69AB",
-                  boxShadow: "0 0 20px rgba(20, 184, 166, 0.5)"
-                }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link to="/contact" className="inline-flex items-center bg-teal-500 text-white px-6 py-3 rounded-lg font-medium transition-all">
-                  Connect with Me
-                  <Handshake className="ml-2 h-5 w-5" />                 
-                </Link>
-              </motion.div>
-              
-              <motion.div
-                whileHover={{ 
-                  scale: 1.05, 
-                  backgroundColor: "rgba(255, 255, 255, 0.1)",
-                  boxShadow: "0 0 20px rgba(155, 135, 245, 0.3)"
-                }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link to="/projects" className="inline-flex items-center bg-secondary text-foreground px-6 py-3 rounded-lg font-medium transition-all">
-                  View Projects
-                </Link>
-              </motion.div>
+              Hi, I'm
+              <br />
+              <span className="text-primary italic">{PERSONAL.name.split(" ")[0]}</span>
+              <span className="text-muted-foreground font-display"> {PERSONAL.name.split(" ")[1]}</span>
+            </motion.h1>
+
+            {/* Rotating tagline */}
+            <motion.div
+              className="h-9 mb-6 overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.25 }}
+            >
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={phraseIndex}
+                  className="font-mono text-lg text-muted-foreground"
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {PERSONAL.taglines[phraseIndex]}
+                </motion.p>
+              </AnimatePresence>
+            </motion.div>
+
+            {/* Bio */}
+            <motion.p
+              className="text-base text-muted-foreground max-w-lg leading-relaxed mb-10"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35, duration: 0.5 }}
+            >
+              Full-stack engineer who builds enterprise platforms, open-source tools, and AI agents.
+              I like hard problems and ship things end to end.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              className="flex flex-wrap gap-4 mb-10"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.5 }}
+            >
+              <Link to="/projects" className="brutal-btn">
+                View Projects <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/contact" className="brutal-btn-ghost">
+                Let's talk
+              </Link>
             </motion.div>
           </div>
-          
-          <motion.div 
-            className="relative hidden lg:block"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
+
+          {/* ── Right: Stats Panel ── */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="hidden lg:block"
           >
-            <motion.div 
-              className="relative w-full h-[500px] rounded-lg overflow-hidden glass-panel p-6"
-              animate={{
-                boxShadow: [
-                  "0 0 20px rgba(20, 184, 166, 0.2)",
-                  "0 0 40px rgba(245, 158, 11, 0.2)",
-                  "0 0 20px rgba(20, 184, 166, 0.2)",
-                ],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
+            <div
+              className="border-2 border-border bg-card p-0 overflow-hidden"
+              style={{ boxShadow: "6px 6px 0px 0px var(--brutal-border)" }}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-teal-500/20 to-transparent"></div>
-              <div className="relative h-full w-full grid grid-cols-6 grid-rows-6 gap-4">
-  {/* Row 1 */}
- 
-  <SkillCard 
-    icon={FileCode}
-    title="JavaScript"
-    description="Web logic & interactivity"
-    className="col-span-2 row-span-2"
-  />
-   <SkillCard 
-    icon={Code}
-    title="Python"
-    description="Scripting, ML, web backends"
-    className="col-span-2 row-span-2"
-  />
+              {/* Stats header */}
+              <div className="px-6 py-4 border-b-2 border-border bg-secondary">
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
+                  / by the numbers
+                </p>
+              </div>
 
-  {/* Row 2 */}
-  <SkillCard 
-    icon={Container}
-    title="DevOps"
-    description="CI/CD, Docker, AWS"
-    className="col-span-2 row-span-2"
-  />
-  <SkillCard 
-    icon={Globe}
-    title="React.js / Next.js"
-    description="Frontend development"
-    className="col-span-2 row-span-2"
-  />
-  <SkillCard 
-    icon={Server}
-    title="Node.js"
-    description="API services"
-    className="col-span-2 row-span-2"
-  />
+              {/* Stats grid */}
+              <div className="grid grid-cols-2 divide-x-2 divide-y-2 divide-border">
+                {HERO_STATS.map((stat, i) => (
+                  <motion.div
+                    key={stat.label}
+                    className="p-6 group"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.4 + i * 0.08 }}
+                    whileHover={{ backgroundColor: "hsl(var(--secondary))" }}
+                  >
+                    <p className="font-display text-4xl font-black text-primary mb-1">
+                      {stat.value}
+                    </p>
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {stat.label}
+                    </p>
+                    {'note' in stat && stat.note && (
+                      <p className="font-mono text-[10px] text-muted-foreground/60 mt-0.5">
+                        {stat.note as string}
+                      </p>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
 
-  {/* Row 3 */}
-  <SkillCard 
-    icon={GitBranch}
-    title="PyTorch / TensorFlow"
-    description="Model training & tuning"
-    className="col-span-2 row-span-2"
-  />
-  <SkillCard 
-    icon={Tv}
-    title="Computer Vision"
-    description="OpenCV, image analysis"
-    className="col-span-2 row-span-2"
-  />
-
-  {/* Row 4 */}
-  <SkillCard 
-    icon={Database}
-    title="PostgreSQL"
-    description="Relational DB design"
-    className="col-span-2 row-span-2"
-  />
-  <SkillCard 
-    icon={GitBranch}
-    title="Git"
-    description="Version control"
-    className="col-span-2 row-span-2"
-  />
-</div>
-
-            </motion.div>
+              {/* Current role */}
+              <div className="px-6 py-5 border-t-2 border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-1">Currently</p>
+                <p className="font-sans font-semibold text-sm text-foreground">
+                  {PERSONAL.title}
+                </p>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
-      
-      {/* Enhanced scroll indicator */}
-      <motion.div 
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ 
-          duration: 0.5, 
-          delay: 1,
-          repeat: Infinity,
-          repeatType: "reverse",
-          repeatDelay: 0.5
-        }}
-      >
-        <motion.div 
-          className="w-6 h-10 border-2 border-muted-foreground rounded-full flex justify-center"
-          animate={{
-            borderColor: ["#94a3b8", "#14b8a6", "#94a3b8"],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        >
-          <motion.div 
-            className="w-1.5 h-1.5 bg-muted-foreground rounded-full mt-2"
-            animate={{ 
-              y: [0, 12, 0],
-              backgroundColor: ["#94a3b8", "#14b8a6", "#94a3b8"],
-            }}
-            transition={{ 
-              duration: 1.5, 
-              repeat: Infinity,
-              repeatType: "loop"
-            }}
-          />
-        </motion.div>
-      </motion.div>
+
+      {/* ── Skills Marquee ── */}
+      <div className="mt-16 border-y-2 border-border overflow-hidden bg-secondary/30">
+        <div className="flex items-center gap-0">
+          <div className="flex-shrink-0 px-6 py-3 border-r-2 border-border bg-primary">
+            <p className="font-mono text-xs font-bold text-primary-foreground uppercase whitespace-nowrap">
+              Tech Stack
+            </p>
+          </div>
+          <div className="flex-1 overflow-hidden">
+            <div
+              className="flex gap-6 py-3 px-6"
+              style={{
+                animation: "marquee 40s linear infinite",
+                width: "max-content",
+              }}
+            >
+              {allSkills.map((skill, i) => (
+                <span
+                  key={i}
+                  className="font-mono text-xs text-muted-foreground whitespace-nowrap hover:text-foreground transition-colors cursor-default"
+                >
+                  {skill.name}
+                  <span className="ml-6 text-border">·</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };
