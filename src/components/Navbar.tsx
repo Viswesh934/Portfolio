@@ -1,179 +1,175 @@
-
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import { NAV_LINKS, PERSONAL } from "@/config/portfolio.config";
+
+// Simple theme toggle — adds/removes "light" class on <html>
+function useThemeToggle() {
+  const [isDark, setIsDark] = useState(true);
+
+  const toggle = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("light", !next);
+      return next;
+    });
+  };
+
+  return { isDark, toggle };
+}
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const { theme } = useTheme();
+  const { isDark, toggle } = useThemeToggle();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
 
-  const navLinks = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Experience", path: "/experience" },
-    { name: "Academics", path: "/academics" },
-    { name: "Projects", path: "/projects" },
-    { name: "Resume", path: "/resume" },
-    { name: "Contact", path: "/contact" },
-  ];
-
-  const navbarVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.3, ease: "easeInOut" },
-    },
-  };
-
-  const linkVariants = {
-    hidden: { opacity: 0, y: -5 },
-    visible: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: { delay: i * 0.1, duration: 0.3 },
-    }),
-  };
-
-  const mobileMenuVariants = {
-    closed: {
-      opacity: 0,
-      x: "100%",
-      transition: { duration: 0.3, ease: "easeInOut" },
-    },
-    open: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.3, ease: "easeInOut" },
-    },
-  };
-
-  const bgClass = theme === "dark" 
-    ? (isScrolled ? "py-3 bg-brand-dark/90 backdrop-blur-md shadow-md" : "py-5") 
-    : (isScrolled ? "py-3 bg-white/90 backdrop-blur-md shadow-md" : "py-5");
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpen]);
 
   return (
-    <header>
-      <motion.nav
-        className={`fixed w-full z-50 transition-all duration-300 ${bgClass}`}
-        initial="hidden"
-        animate="visible"
-        variants={navbarVariants}
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <nav
+        className={`w-full border-b-2 border-border transition-colors duration-200 ${
+          isScrolled
+            ? "bg-background/95 backdrop-blur-sm shadow-sm"
+            : "bg-background"
+        }`}
       >
-        <div className="container mx-auto px-4 lg:px-8 flex justify-between items-center">
-          <NavLink to="/" className="flex items-center">
-            <motion.span
-              className="text-2xl font-bold text-brand-purple flex items-center gap-1 select-none"
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
+        <div className="container mx-auto px-4 lg:px-8 h-16 flex items-center justify-between">
+          {/* Logo */}
+          <NavLink to="/" className="flex items-center gap-2 group">
+            <motion.div
+              className="w-9 h-9 bg-primary border-2 border-border flex items-center justify-center"
+              style={{ boxShadow: "2px 2px 0px 0px var(--brutal-border)" }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ duration: 0.15 }}
             >
-              <motion.span
-                initial={{ rotate: -20, scale: 0.8 }}
-                animate={{ rotate: 0, scale: 1 }}
-                transition={{ type: "spring", stiffness: 200, damping: 10, delay: 0.5 }}
-                className="text-brand-pink"
-              >
-                {'<'}
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.7, duration: 0.4 }}
-                className="mx-0.5"
-              >
-                /
-              </motion.span>
-              <motion.span
-                initial={{ rotate: 20, scale: 0.8 }}
-                animate={{ rotate: 0, scale: 1 }}
-                transition={{ type: "spring", stiffness: 200, damping: 10, delay: 0.9 }}
-                className="text-brand-blue"
-              >
-                {'>'}
-              </motion.span>
-            </motion.span>
+              <span className="font-display font-black text-sm text-primary-foreground">
+                {PERSONAL.initials}
+              </span>
+            </motion.div>
+            <span className="hidden sm:block font-display font-bold text-lg text-foreground">
+              Viswesh
+            </span>
           </NavLink>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
-            {navLinks.map((link, i) => (
-              <motion.div
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center gap-1">
+            {NAV_LINKS.map((link) => (
+              <NavLink
                 key={link.name}
-                custom={i}
-                initial="hidden"
-                animate="visible"
-                variants={linkVariants}
+                to={link.path}
+                end={link.path === "/"}
+                className={({ isActive }) =>
+                  `nav-link ${isActive ? "active" : ""}`
+                }
               >
-                <NavLink
-                  to={link.path}
-                  className={({ isActive }) =>
-                    `nav-link ${isActive ? "active" : ""}`
-                  }
-                >
-                  {link.name}
-                </NavLink>
-              </motion.div>
+                {link.name}
+              </NavLink>
             ))}
+
+            {/* Theme Toggle */}
+            <motion.button
+              onClick={toggle}
+              className="ml-4 p-2 border-2 border-border bg-secondary text-foreground"
+              style={{ boxShadow: "2px 2px 0px 0px var(--brutal-border)" }}
+              whileHover={{ x: -1, y: -1, boxShadow: "3px 3px 0px 0px var(--brutal-border)" }}
+              whileTap={{ x: 1, y: 1, boxShadow: "0px 0px 0px 0px var(--brutal-border)" }}
+              title="Toggle theme"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </motion.button>
           </div>
 
-          {/* Mobile Navigation Toggle */}
-          <div className="lg:hidden">
+          {/* Mobile Controls */}
+          <div className="lg:hidden flex items-center gap-2">
             <motion.button
+              onClick={toggle}
+              className="p-2 border-2 border-border bg-secondary text-foreground"
               whileTap={{ scale: 0.9 }}
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label="Menu"
-              className="p-2 text-foreground"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </motion.button>
+            <motion.button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 border-2 border-border bg-secondary text-foreground"
+              whileTap={{ scale: 0.9 }}
+              aria-label="Menu"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </motion.button>
           </div>
         </div>
+      </nav>
 
-        {/* Mobile Navigation Menu */}
-        <motion.div
-          className="fixed inset-y-0 right-0 w-[280px] bg-secondary/95 backdrop-blur-lg shadow-xl lg:hidden"
-          initial="closed"
-          animate={isOpen ? "open" : "closed"}
-          variants={mobileMenuVariants}
-        >
-          <div className="flex flex-col h-full pt-20 px-6 pb-6">
-            <div className="flex-1 flex flex-col space-y-4">
-              {navLinks.map((link, i) => (
-                <NavLink
-                  key={link.name}
-                  to={link.path}
-                  className={({ isActive }) =>
-                    `text-lg font-medium py-2 border-b border-muted/20 ${
-                      isActive ? "text-brand-purple" : "text-foreground"
-                    }`
-                  }
-                >
-                  {link.name}
-                </NavLink>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </motion.nav>
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsOpen(false)}
+            />
+            {/* Drawer */}
+            <motion.div
+              className="fixed top-16 right-0 bottom-0 w-72 bg-card border-l-2 border-border z-50 flex flex-col p-8"
+              style={{ boxShadow: "-4px 0 0px 0px var(--brutal-border)" }}
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            >
+              <nav className="flex flex-col gap-2 flex-1">
+                {NAV_LINKS.map((link, i) => (
+                  <motion.div
+                    key={link.name}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                  >
+                    <NavLink
+                      to={link.path}
+                      end={link.path === "/"}
+                      className={({ isActive }) =>
+                        `block py-3 px-4 font-display text-xl border-b-2 border-border transition-colors ${
+                          isActive
+                            ? "text-primary font-bold"
+                            : "text-foreground hover:text-primary"
+                        }`
+                      }
+                    >
+                      {link.name}
+                    </NavLink>
+                  </motion.div>
+                ))}
+              </nav>
+              <p className="font-mono text-xs text-muted-foreground mt-8">
+                Sigireddy Viswesh
+              </p>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

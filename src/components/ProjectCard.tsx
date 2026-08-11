@@ -1,94 +1,147 @@
-
 import { motion } from "framer-motion";
-import { LucideIcon, Github, Zap } from "lucide-react";
+import { Github, ExternalLink, Building2, Globe, Bot, Package } from "lucide-react";
+import { ProjectCategory } from "@/config/portfolio.config";
 
 interface ProjectCardProps {
+  id: number;
   title: string;
   description: string;
   image: string;
   tags: string[];
-  code: string;
+  code?: string;
   live?: string;
-  category: string;
-  icon: LucideIcon;
+  category: ProjectCategory;
+  highlight?: string;
+  index?: number;
 }
 
-const ProjectCard = ({ title, description, image, tags, code, live, category, icon: Icon }: ProjectCardProps) => {
-  const getCategoryName = (category: string) => {
-    return category === "iot" ? "IoT" : category === "ai" ? "AI & ML" : category;
-  };
+const categoryIcon: Record<ProjectCategory, React.FC<{ className?: string }>> = {
+  enterprise: Building2,
+  web: Globe,
+  ai: Bot,
+  oss: Package,
+};
+
+const categoryLabel: Record<ProjectCategory, string> = {
+  enterprise: "Enterprise",
+  web: "Web",
+  ai: "AI / ML",
+  oss: "Open Source",
+};
+
+const ProjectCard = ({
+  id,
+  title,
+  description,
+  image,
+  tags,
+  code,
+  live,
+  category,
+  highlight,
+  index = 0,
+}: ProjectCardProps) => {
+  const CatIcon = categoryIcon[category];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -10, boxShadow: "0 20px 25px -5px rgba(155, 135, 245, 0.3)" }}
-      transition={{ duration: 0.4 }}
-      className="glass-panel rounded-lg overflow-hidden flex flex-col"
+    <motion.article
+      className="brutal-card flex flex-col overflow-hidden group"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45, delay: index * 0.08 }}
     >
-      <div className="relative h-48 overflow-hidden">
-        <div className="absolute top-3 left-3 bg-secondary/80 backdrop-blur-sm px-3 py-1 rounded-full flex items-center text-xs font-medium z-10">
-          <Icon className="w-5 h-5" />
-          <span className="ml-1.5 capitalize">{getCategoryName(category)}</span>
-        </div>
-        <img 
-          src={image} 
+      {/* Image */}
+      <div className="relative h-44 overflow-hidden border-b-2 border-border bg-secondary">
+        <img
+          src={image}
           alt={title}
-          className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src =
+              "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80";
+          }}
         />
-      </div>
-      
-      <div className="p-6 flex-grow">
-        <motion.h3 
-          className="text-xl font-semibold mb-2"
-          whileHover={{ color: "#9b87f5" }}
+        {/* Category chip */}
+        <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 bg-background border-2 border-border font-mono text-xs font-bold"
+          style={{ boxShadow: "2px 2px 0px 0px var(--brutal-border)" }}
         >
-          {title}
-        </motion.h3>
-        <p className="text-muted-foreground mb-4">{description}</p>
-        
-        <div className="flex flex-wrap gap-2 mb-6">
-          {tags.map(tag => (
-            <motion.span 
-              key={tag} 
-              className="text-xs py-1 px-3 bg-secondary rounded-full"
-              whileHover={{ backgroundColor: "rgba(155, 135, 245, 0.2)", color: "#9b87f5" }}
-            >
-              {tag}
-            </motion.span>
-          ))}
+          <CatIcon className="w-3 h-3" />
+          {categoryLabel[category]}
         </div>
-           
-<div className="flex justify-center gap-6">
-          <motion.a
-            href={code}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center text-muted-foreground hover:text-brand-purple transition-colors"
-            whileHover={{ scale: 1.05, color: "#9b87f5" }}
-            whileTap={{ scale: 0.95 }}
+        {/* Highlight badge */}
+        {highlight && (
+          <div className="absolute top-3 right-3 px-2.5 py-1 bg-primary border-2 border-border text-primary-foreground font-mono text-xs font-bold"
+            style={{ boxShadow: "2px 2px 0px 0px var(--brutal-border)" }}
           >
-            <Github className="mr-1.5 h-4 w-4" />
-            Source Code
-          </motion.a>
+            {highlight}
+          </div>
+        )}
+      </div>
 
+      {/* Content */}
+      <div className="flex flex-col flex-1 p-5">
+        {/* Issue number + title */}
+        <div className="flex items-start gap-3 mb-3">
+          <div className="issue-badge mt-0.5 flex-shrink-0">
+            {String(id).padStart(2, "0")}
+          </div>
+          <h3 className="font-display font-bold text-lg leading-snug text-foreground">
+            {title}
+          </h3>
+        </div>
+
+        {/* Description */}
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
+          {description}
+        </p>
+
+        {/* Tags */}
+        <div className="flex flex-wrap gap-1.5 mb-5">
+          {tags.slice(0, 5).map((tag) => (
+            <span key={tag} className="brutal-tag">
+              {tag}
+            </span>
+          ))}
+          {tags.length > 5 && (
+            <span className="brutal-tag text-muted-foreground">
+              +{tags.length - 5}
+            </span>
+          )}
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center gap-3 border-t-2 border-border pt-4">
           {live && (
-            <motion.a
+            <a
               href={live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-teal-500 hover:text-teal-600 transition-colors font-semibold"
-              whileHover={{ scale: 1.08, color: "#38bdf8" }}
-              whileTap={{ scale: 0.95 }}
+              className="brutal-btn text-xs py-1.5 px-3"
             >
-              <Zap className="mr-1.5 h-4 w-4 text-yellow-400 animate-pulse" />
-              Live Demo
-            </motion.a>
+              <ExternalLink className="w-3.5 h-3.5" />
+              Live
+            </a>
+          )}
+          {code && (
+            <a
+              href={code}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="brutal-btn-ghost text-xs py-1.5 px-3"
+            >
+              <Github className="w-3.5 h-3.5" />
+              Code
+            </a>
+          )}
+          {!live && !code && (
+            <span className="font-mono text-xs text-muted-foreground">
+              Private / Internal project
+            </span>
           )}
         </div>
       </div>
-
-    </motion.div>
+    </motion.article>
   );
 };
 

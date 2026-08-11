@@ -1,189 +1,305 @@
+/* ==================================================================
+   PORTFOLIO — Neo-Brutalist Design System (inspired by frontend.horse)
+   Dark mode default, warm-charcoal palette
+   ================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ── CSS Variables ── */
 @layer base {
   :root {
-    --background: 247 33% 3%;
-    --foreground: 210 40% 98%;
+    /* Dark mode (default) */
+    --background: 20 8% 8%;        /* #141210 warm black */
+    --foreground: 40 60% 97%;      /* #FBF7EF warm cream */
 
-    --card: 247 33% 4%;
-    --card-foreground: 210 40% 98%;
+    --card: 25 10% 12%;            /* #1E1A16 */
+    --card-foreground: 40 60% 97%;
 
-    --popover: 247 33% 3%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 20 8% 8%;
+    --popover-foreground: 40 60% 97%;
 
-    --primary: 252 77% 75%;
-    --primary-foreground: 247 33% 8%;
+    --primary: 18 78% 53%;         /* #E85D26 orange */
+    --primary-foreground: 40 60% 97%;
 
-    --secondary: 247 33% 12%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 25 10% 16%;
+    --secondary-foreground: 40 60% 97%;
 
-    --muted: 247 33% 12%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 25 10% 20%;
+    --muted-foreground: 30 12% 60%; /* #9A8E82 */
 
-    --accent: 252 77% 75%;
-    --accent-foreground: 247 33% 8%;
+    --accent: 48 91% 53%;          /* #F5C518 yellow */
+    --accent-foreground: 20 8% 8%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 60% 97%;
 
-    --border: 247 33% 15%;
-    --input: 247 33% 15%;
-    --ring: 252 77% 75%;
+    --border: 40 60% 97%;          /* cream border for brutal contrast */
+    --input: 25 10% 16%;
+    --ring: 18 78% 53%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
-    --sidebar-background: 247 33% 8%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 252 77% 75%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 247 33% 20%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 247 33% 20%;
-    --sidebar-ring: 252 77% 75%;
+    /* Brutal shadow reference color */
+    --brutal-border: #FBF7EF;
+    --brutal-shadow: 4px 4px 0px 0px #FBF7EF;
+  }
+
+  .light {
+    --background: 45 60% 96%;      /* #FBF7EF warm cream */
+    --foreground: 20 8% 12%;       /* #1E1A16 dark */
+
+    --card: 42 55% 92%;
+    --card-foreground: 20 8% 12%;
+
+    --popover: 45 60% 96%;
+    --popover-foreground: 20 8% 12%;
+
+    --primary: 18 78% 53%;
+    --primary-foreground: 40 60% 97%;
+
+    --secondary: 42 30% 88%;
+    --secondary-foreground: 20 8% 12%;
+
+    --muted: 42 30% 88%;
+    --muted-foreground: 30 12% 40%;
+
+    --accent: 48 91% 53%;
+    --accent-foreground: 20 8% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 60% 97%;
+
+    --border: 20 8% 12%;
+    --input: 42 30% 88%;
+    --ring: 18 78% 53%;
+
+    --brutal-border: #1E1A16;
+    --brutal-shadow: 4px 4px 0px 0px #1E1A16;
   }
 }
 
+/* ── Base Styles ── */
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-brand-dark text-foreground;
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight;
+    font-family: 'Playfair Display', Georgia, serif;
+    @apply tracking-tight;
+  }
+
+  /* Subtle paper texture background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.012) 2px,
+        rgba(255,255,255,0.012) 4px
+      );
+    pointer-events: none;
+    z-index: 0;
   }
 }
 
-@layer utilities {
-  .animation-delay-2000 {
-    animation-delay: 2000ms;
-  }
-  .animation-delay-4000 {
-    animation-delay: 4000ms;
-  }
-  
-  /* Dynamic blob animations */
-  @keyframes blob {
-    0% {
-      transform: translate(0px, 0px) scale(1);
-    }
-    33% {
-      transform: translate(30px, -50px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-    100% {
-      transform: translate(0px, 0px) scale(1);
-    }
-  }
-  
-  .animate-blob {
-    animation: blob 7s infinite;
-  }
-  
-  /* Floating animation */
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
-  }
-  
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-  
-  /* Pulse glow effect */
-  @keyframes pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 5px rgba(155, 135, 245, 0.5);
-    }
-    50% {
-      box-shadow: 0 0 20px rgba(155, 135, 245, 0.8), 0 0 30px rgba(155, 135, 245, 0.6);
-    }
-  }
-  
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-}
-
-/* Custom styles for scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: theme('colors.brand.dark');
-}
-
-::-webkit-scrollbar-thumb {
-  background: theme('colors.brand.purple');
-  border-radius: 100vh;
-}
-
-/* Custom utility classes */
+/* ── Component Classes ── */
 @layer components {
-  .glass-panel {
-    @apply bg-opacity-10 bg-white backdrop-filter backdrop-blur-lg border border-opacity-20 border-white rounded-lg;
+
+  /* Neo-Brutalist Card */
+  .brutal-card {
+    @apply bg-card border-2 border-border rounded-sm;
+    box-shadow: var(--brutal-shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-purple to-blue-400;
+
+  .brutal-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--brutal-border);
   }
-  
+
+  /* Brutal Primary Button */
+  .brutal-btn {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 font-sans font-semibold text-sm;
+    @apply border-2 border-border;
+    @apply bg-primary text-primary-foreground;
+    box-shadow: var(--brutal-shadow);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    border-radius: 2px;
+  }
+
+  .brutal-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--brutal-border);
+  }
+
+  .brutal-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px 0px var(--brutal-border);
+  }
+
+  /* Brutal Ghost Button */
+  .brutal-btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 font-sans font-semibold text-sm;
+    @apply border-2 border-border;
+    @apply bg-transparent text-foreground;
+    box-shadow: var(--brutal-shadow);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    border-radius: 2px;
+  }
+
+  .brutal-btn-ghost:hover {
+    @apply bg-secondary;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--brutal-border);
+  }
+
+  .brutal-btn-ghost:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px 0px var(--brutal-border);
+  }
+
+  /* Issue Number Badge (frontend.horse style) */
+  .issue-badge {
+    @apply inline-flex items-center justify-center w-10 h-10;
+    @apply border-2 border-border bg-primary text-primary-foreground;
+    @apply font-mono font-bold text-xs;
+    box-shadow: 2px 2px 0px 0px var(--brutal-border);
+    flex-shrink: 0;
+  }
+
+  /* Tag Chip */
+  .brutal-tag {
+    @apply inline-block px-2.5 py-1 font-mono text-xs font-medium;
+    @apply border border-border rounded-sm;
+    @apply text-muted-foreground;
+  }
+
+  /* Section Heading Label */
+  .section-label {
+    @apply inline-block font-mono text-xs font-bold tracking-widest uppercase;
+    @apply text-primary mb-3;
+  }
+
+  /* Horizontal rule with brutal style */
+  .brutal-divider {
+    @apply border-t-2 border-border my-8;
+  }
+
+  /* Input field */
+  .brutal-input {
+    @apply w-full px-4 py-3 font-sans text-sm;
+    @apply bg-secondary border-2 border-border text-foreground;
+    @apply placeholder:text-muted-foreground;
+    @apply focus:outline-none focus:ring-0;
+    border-radius: 2px;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .brutal-input:focus {
+    box-shadow: 3px 3px 0px 0px var(--brutal-border);
+  }
+
+  /* Textarea */
+  .brutal-textarea {
+    @apply brutal-input resize-none;
+  }
+
+  /* Nav link */
   .nav-link {
-    @apply relative py-2 px-4 text-sm font-medium transition-colors duration-300 hover:text-brand-purple;
+    @apply relative py-1 px-3 text-sm font-medium font-sans;
+    @apply text-muted-foreground hover:text-foreground transition-colors;
   }
-  
-  .nav-link::after {
-    @apply content-[''] absolute left-0 bottom-0 h-0.5 w-0 bg-teal-500 transition-all duration-300 ease-in-out;
-  }
-  
-  .nav-link:hover::after {
-    @apply w-full;
-  }
-  
+
   .nav-link.active {
-    @apply text-brand-purple;
+    @apply text-foreground;
   }
-  
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-3 right-3 h-0.5 bg-primary;
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+  }
+
+  .nav-link:hover::after,
   .nav-link.active::after {
-    @apply w-full;
+    transform: scaleX(1);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 0;
   }
 }
 
-/* Page transition animations */
+/* ── Utility Animations ── */
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .text-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .text-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* ── Page Transitions ── */
 .page-transition-enter {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
 }
 
 .page-transition-enter-active {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 400ms, transform 400ms;
+  transition: opacity 300ms ease, transform 300ms ease;
 }
 
 .page-transition-exit {
   opacity: 1;
-  transform: translateY(0);
 }
 
 .page-transition-exit-active {
   opacity: 0;
-  transform: translateY(-20px);
-  transition: opacity 300ms, transform 300ms;
+  transition: opacity 200ms ease;
 }
